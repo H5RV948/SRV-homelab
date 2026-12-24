@@ -84,6 +84,7 @@ Hosts Home Assistant and helps with a Wake-on-LAN (WoL) relay for both the homel
 | SSH                          | OpenSSH                                    |
 | Power protection             | APC UPS + NUT (Network UPS Tools)          |
 | Automation                   | Wake-on-LAN via Raspberry Pi               |
+| Local AI                     | llama.cpp, Open WebUI, SearXNG             |
 
 ---
 ## Network Configuration
@@ -111,6 +112,10 @@ Hosts Home Assistant and helps with a Wake-on-LAN (WoL) relay for both the homel
 ## Services
 ### Gaming VM with Sunshine / Moonlight
 - Windows 11 VM with the passed-through RTX 2060 Super, running Sunshine as the streaming host. I connect via Moonlight from the main PC or elsewhere on the tailnet.
+
+### Local AI Agent
+- Self-hosted assistant that reads my notes, manages tasks and searches the web. The models run on the RTX 2060 Super with llama.cpp, so it shares the GPU with the gaming VM and only one of them can be on at a time.
+- Since it can read private notes and act on them, I wrote a [threat model](local-ai-agent/threat-model.md) for it, with tested prompt injection attacks.
 
 ### NAS / Storage thanks to OpenMediaVault
 - 2TB HDD passed through raw to an OMV VM, shared over the network. One real constraint worth documenting: **Proxmox can't snapshot a raw-passthrough disk**, so the OMV VM has no snapshot safety net ;(
@@ -143,6 +148,7 @@ Hosts Home Assistant and helps with a Wake-on-LAN (WoL) relay for both the homel
 - [x] SPICE console tunneled through Traefik
 - [x] UPS + NUT with graceful shutdown
 - [x] Raspberry Pi Wake-on-LAN relay
+- [x] Local AI agent with a [threat model](local-ai-agent/threat-model.md)
 - [ ] Cybersecurity lab with isolated lab network segments
 - [ ] Immich (self-hosted photo management)
 - [ ] Authentik (SSO for family-facing services)
@@ -151,4 +157,3 @@ Hosts Home Assistant and helps with a Wake-on-LAN (WoL) relay for both the homel
 ---
 ## Roadmap
 Finish isolating the cybersecurity lab network and eventually move to a managed switch for proper VLAN-based segmentation.
-
